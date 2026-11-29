@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Clock, MapPin, MessageCircle, Users } from "lucide-react";
+import { BOOKING_WHATSAPP_NUMBER } from "@/lib/agency-data";
 
 const CONTACT_ITEMS = [
   {
@@ -9,7 +10,7 @@ const CONTACT_ITEMS = [
     title: "Dúvidas e agendamentos",
     value: "(21) 97189-6013",
     hint: "WhatsApp — serviços, preços e disponibilidade",
-    href: "https://wa.me/5521971896013",
+    href: `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`,
   },
   {
     icon: Users,

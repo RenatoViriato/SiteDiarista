@@ -27,7 +27,7 @@ bun run start      # servidor standalone em localhost:3000
 | Caminho | O que é |
 |---|---|
 | `src/app/page.tsx` | Página única (SPA) com as seções e o fluxo de agendamento |
-| `src/lib/agency-data.ts` | **Dados simulados**: serviços, preços, horários, disponibilidade e protocolo do agendamento. É aqui que futuramente entra a API real |
+| `src/lib/agency-data.ts` | Serviços, preços, horários, disponibilidade simulada e funções de agendamento/WhatsApp |
 | `src/components/agency/` | Header, Hero, Serviços, Como funciona, Benefícios, Contato, Rodapé |
 | `src/components/agency/booking/` | Passos do agendamento (7 etapas + tela de sucesso) |
 | `public/logo-renata.png` | **Logo do site** (também usada como favicon) |
@@ -45,11 +45,13 @@ bun run start      # servidor standalone em localhost:3000
 python3 scripts/brand_from_logo.py caminho/da/sua-logo.png public/logo-renata.png
 ```
 
-### Ligando um backend depois
+### Agendamento e WhatsApp
 
-O envio do formulário é simulado em `src/lib/agency-data.ts`, na função
-`submitBooking()` — há um marcador `TODO(backend)` indicando o ponto exato
-para trocar pela chamada real da API quando ela existir.
+`submitBooking()` registra a solicitação pela API em `src/app/api/bookings/route.ts`.
+Após o registro, a tela de confirmação oferece um link para enviar os dados
+preenchidos pelo WhatsApp. O cliente ainda precisa tocar em **Enviar** no
+WhatsApp para concluir o contato. Se o registro falhar, o fluxo também oferece
+essa opção diretamente.
 
 ---
 

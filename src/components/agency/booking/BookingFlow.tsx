@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StepIndicator } from "@/components/agency/booking/StepIndicator";
 import { ServiceStep } from "@/components/agency/booking/steps/ServiceStep";
@@ -18,6 +18,7 @@ import {
 } from "@/components/agency/booking/types";
 import {
   calculateTotal,
+  createBookingWhatsAppUrl,
   formatBRL,
   formatDateShort,
   getServiceById,
@@ -265,9 +266,33 @@ export function BookingFlow({
         </p>
       )}
       {submissionError && (
-        <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-700" role="alert">
-          {submissionError}
-        </p>
+        <div className="mt-4 flex flex-col items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-bold text-red-700" role="alert">
+          <p>{submissionError} Você também pode enviar a solicitação diretamente pelo WhatsApp.</p>
+          {state.serviceId && state.durationId && state.dateISO && state.timeSlotId && duration && estimatedTotal !== undefined && (
+            <Button
+              asChild
+              className="h-10 rounded-xl bg-[#25D366] px-5 font-bold text-white hover:bg-[#1ebe5d]"
+            >
+              <a
+                href={createBookingWhatsAppUrl(
+                  {
+                    serviceId: state.serviceId,
+                    durationId: state.durationId,
+                    dateISO: state.dateISO,
+                    timeSlotId: state.timeSlotId,
+                    customer: state.customer,
+                  },
+                  estimatedTotal
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="size-4" />
+                Continuar pelo WhatsApp
+              </a>
+            </Button>
+          )}
+        </div>
       )}
     </section>
   );

@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, Home, RotateCcw } from "lucide-react";
+import { CheckCircle2, Home, MessageCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  createBookingWhatsAppUrl,
   formatBRL,
   formatDateShort,
   getServiceById,
@@ -28,6 +29,11 @@ export function SuccessStep({
 }: SuccessStepProps) {
   const service = getServiceById(booking.serviceId);
   const duration = getDurationById(service, booking.durationId);
+  const whatsappUrl = createBookingWhatsAppUrl(
+    booking,
+    confirmation.estimatedTotal,
+    confirmation.protocol
+  );
 
   return (
     <motion.div
@@ -51,7 +57,8 @@ export function SuccessStep({
         Solicitação de agendamento enviada!
       </h2>
       <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-        Em breve entraremos em contato para confirmar seu atendimento.
+        Seu pedido foi registrado. Envie os dados pelo WhatsApp para confirmar
+        o atendimento com nossa equipe.
       </p>
 
       <div className="mt-7 rounded-2xl border border-brand-100 bg-white p-5 text-left shadow-sm">
@@ -94,6 +101,15 @@ export function SuccessStep({
       </div>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <Button
+          asChild
+          className="h-11 rounded-xl bg-[#25D366] px-6 font-bold text-white shadow-md hover:bg-[#1ebe5d]"
+        >
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <MessageCircle className="size-4" />
+            Enviar pelo WhatsApp
+          </a>
+        </Button>
         <Button
           onClick={onNewBooking}
           className="h-11 rounded-xl px-6 font-bold shadow-md shadow-brand-600/20"

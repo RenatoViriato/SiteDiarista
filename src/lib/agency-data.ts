@@ -1,14 +1,9 @@
 /**
  * Camada de dados e regras de negócio da Agência de Diaristas.
  *
- * ── NOTA PARA O FUTURO BACKEND ────────────────────────────────────────────
- * Todos os dados aqui são SIMULADOS (front-end only). Quando o backend
- * existir, basta substituir os consumo destas funções por chamadas de API:
- *   - SERVICES / getServiceById   → GET /api/services
- *   - getAvailableSlots           → GET /api/availability?date=...
- *   - submitBooking               → POST /api/bookings
- * Os tipos abaixo servem de contrato entre front e back.
- * ──────────────────────────────────────────────────────────────────────────
+ * Serviços e disponibilidade são definidos/simulados neste arquivo.
+ * Os agendamentos são registrados pela API /api/bookings e enviados ao
+ * WhatsApp por um link wa.me preenchido para o cliente.
  */
 
 import type { LucideIcon } from "lucide-react";
@@ -85,6 +80,8 @@ export interface TimeSlot {
   id: string;
   label: string;
 }
+
+export const BOOKING_WHATSAPP_NUMBER = "5521971896013";
 
 /* ──────────────────────────── Serviços ───────────────────────────── */
 
@@ -431,12 +428,34 @@ export function formatBRL(value: number): string {
   }).format(value);
 }
 
-/* ──────────────────── Envio (simulado) do agendamento ────────────── */
+export function createBookingWhatsAppUrl(
+  booking: BookingData,
+  estimatedTotal: number,
+  protocol?: string
+): string {
+  const service = getServiceById(booking.serviceId);
+  const duration = getDurationById(service, booking.durationId);
+  const message = [
+    "Olá! Gostaria de confirmar este agendamento:",
+    ...(protocol ? [`Protocolo: ${protocol}`] : []),
+    `Serviço: ${service?.name ?? booking.serviceId}`,
+    `Duração: ${duration?.label ?? booking.durationId}`,
+    `Data: ${formatDateLong(booking.dateISO)}`,
+    `Horário: ${booking.timeSlotId}`,
+    `Valor estimado: ${formatBRL(estimatedTotal)}`,
+    `Nome: ${booking.customer.name}`,
+    `Telefone: ${booking.customer.phone}`,
+    `Endereço: ${booking.customer.address}, ${booking.customer.number} — ${booking.customer.neighborhood}`,
+    ...(booking.customer.notes.trim()
+      ? [`Observações: ${booking.customer.notes.trim()}`]
+      : []),
+  ].join("\n");
 
-/**
- * Simula o envio da solicitação de agendamento.
- * TODO(backend): trocar por `fetch("/api/bookings", { method: "POST", body })`.
- */
+  return `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+/* ───────────────────── Envio do agendamento ──────────────────────── */
+
 export async function submitBooking(
   data: BookingData
 ): Promise<BookingConfirmation> {

@@ -3,7 +3,7 @@
 import { Clock, Mail, MapPin, MessageCircle, Users } from "lucide-react";
 import { Brand } from "@/components/agency/Brand";
 import type { SectionId } from "@/components/agency/types";
-import { SERVICES } from "@/lib/agency-data";
+import { BOOKING_WHATSAPP_NUMBER, SERVICES } from "@/lib/agency-data";
 
 interface FooterProps {
   onGoSection: (id: SectionId) => void;
@@ -78,7 +78,7 @@ export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
             <li className="flex items-start gap-2.5">
               <MessageCircle className="mt-0.5 size-4 shrink-0 text-brand-600" />
               <a
-                href="https://wa.me/5521971896013"
+                href={`https://wa.me/${BOOKING_WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-brand-700"
