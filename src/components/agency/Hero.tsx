@@ -9,14 +9,14 @@ import {
   Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createCustomQuoteWhatsAppUrl } from "@/lib/agency-data";
 
 interface HeroProps {
   onGoServices: () => void;
+  onRequestQuote: (serviceName?: string) => void;
 }
 
 /** Seção de abertura: promessa da marca, chamada principal e prova social. */
-export function Hero({ onGoServices }: HeroProps) {
+export function Hero({ onGoServices, onRequestQuote }: HeroProps) {
   return (
     <section
       id="inicio"
@@ -74,18 +74,13 @@ export function Hero({ onGoServices }: HeroProps) {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
-              asChild
+              type="button"
+              onClick={() => onRequestQuote()}
               size="lg"
               className="h-12 rounded-xl px-7 text-base font-bold shadow-lg shadow-brand-600/25 transition-transform hover:-translate-y-0.5"
             >
-              <a
-                href={createCustomQuoteWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Pedir orçamento grátis
-                <ArrowRight className="size-4.5" />
-              </a>
+              Pedir orçamento grátis
+              <ArrowRight className="size-4.5" />
             </Button>
             <Button
               onClick={onGoServices}

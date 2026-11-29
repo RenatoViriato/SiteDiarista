@@ -3,10 +3,13 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createCustomQuoteWhatsAppUrl } from "@/lib/agency-data";
+
+interface CtaBannerProps {
+  onRequestQuote: (serviceName?: string) => void;
+}
 
 /** Faixa de chamada para ação entre as seções. */
-export function CtaBanner() {
+export function CtaBanner({ onRequestQuote }: CtaBannerProps) {
   return (
     <section
       aria-label="Chamada para pedir orçamento"
@@ -40,18 +43,13 @@ export function CtaBanner() {
           personalizada diretamente pelo WhatsApp.
         </p>
         <Button
-          asChild
+          type="button"
+          onClick={() => onRequestQuote()}
           size="lg"
           className="mt-7 h-12 rounded-xl bg-white px-8 text-base font-extrabold text-brand-700 shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-white"
         >
-          <a
-            href={createCustomQuoteWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="size-4.5" />
-            Pedir orçamento no WhatsApp
-          </a>
+          <MessageCircle className="size-4.5" />
+          Pedir orçamento no WhatsApp
         </Button>
       </motion.div>
     </section>

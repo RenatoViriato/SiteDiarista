@@ -5,10 +5,10 @@ import { MessageCircle, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/agency/Brand";
 import type { SectionId } from "@/components/agency/types";
-import { createCustomQuoteWhatsAppUrl } from "@/lib/agency-data";
 
 interface HeaderProps {
   onGoSection: (id: SectionId) => void;
+  onRequestQuote: (serviceName?: string) => void;
 }
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
@@ -21,9 +21,9 @@ const NAV_ITEMS: { id: SectionId; label: string }[] = [
 /** Cabeçalho fixo com navegação simples e intuitiva (desktop + mobile). */
 export function Header({
   onGoSection,
+  onRequestQuote,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const quoteUrl = createCustomQuoteWhatsAppUrl();
 
   const handleSectionClick = (id: SectionId) => {
     setMenuOpen(false);
@@ -61,13 +61,12 @@ export function Header({
 
         <div className="hidden md:block">
           <Button
-            asChild
+            type="button"
+            onClick={() => onRequestQuote()}
             className="h-10 rounded-xl px-5 shadow-sm shadow-brand-600/25"
           >
-            <a href={quoteUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" />
-              Pedir orçamento
-            </a>
+            <MessageCircle className="size-4" />
+            Pedir orçamento
           </Button>
         </div>
 
@@ -103,18 +102,15 @@ export function Header({
             ))}
             <li className="mt-2">
               <Button
-                asChild
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onRequestQuote();
+                }}
                 className="h-11 w-full rounded-xl"
               >
-                <a
-                  href={quoteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <MessageCircle className="size-4" />
-                  Pedir orçamento grátis
-                </a>
+                <MessageCircle className="size-4" />
+                Pedir orçamento grátis
               </Button>
             </li>
           </ul>

@@ -5,16 +5,16 @@ import { Brand } from "@/components/agency/Brand";
 import type { SectionId } from "@/components/agency/types";
 import {
   BOOKING_WHATSAPP_NUMBER,
-  createCustomQuoteWhatsAppUrl,
   CUSTOM_SERVICES,
 } from "@/lib/agency-data";
 
 interface FooterProps {
   onGoSection: (id: SectionId) => void;
+  onRequestQuote: (serviceName?: string) => void;
 }
 
 /** Rodapé com links rápidos, serviços e contato. */
-export function Footer({ onGoSection }: FooterProps) {
+export function Footer({ onGoSection, onRequestQuote }: FooterProps) {
   const year = new Date().getFullYear();
 
   const navLinks: { id: SectionId; label: string }[] = [
@@ -61,14 +61,13 @@ export function Footer({ onGoSection }: FooterProps) {
           <ul className="mt-4 space-y-2.5">
             {CUSTOM_SERVICES.map((service) => (
               <li key={service.title}>
-                <a
-                  href={createCustomQuoteWhatsAppUrl(service.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => onRequestQuote(service.title)}
                   className="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-700"
                 >
                   {service.title}
-                </a>
+                </button>
               </li>
             ))}
           </ul>

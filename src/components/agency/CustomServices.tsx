@@ -3,26 +3,14 @@
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  createCustomQuoteWhatsAppUrl,
-  CUSTOM_SERVICE_PRICING,
-  CUSTOM_SERVICES,
-  formatBRL,
-} from "@/lib/agency-data";
+import { CUSTOM_SERVICES } from "@/lib/agency-data";
 
 /** Serviços personalizados que precisam de orçamento direto com a equipe. */
-export function CustomServices() {
-  const whatsappUrl = createCustomQuoteWhatsAppUrl();
-
+export function CustomServices({
+  onRequestQuote,
+}: {
+  onRequestQuote: (serviceName?: string) => void;
+}) {
   return (
     <section
       id="servicos"
@@ -71,78 +59,14 @@ export function CustomServices() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {description}
                 </p>
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-4 w-full rounded-xl font-bold text-brand-700"
-                    >
-                      Ver orçamento
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
-                    <DialogHeader>
-                      <DialogTitle>Orçamento — {title}</DialogTitle>
-                      <DialogDescription>
-                        {description} Confira as opções de duração e valores.
-                      </DialogDescription>
-                    </DialogHeader>
-                    <div className="overflow-hidden rounded-xl border border-brand-100">
-                      <table className="w-full text-left text-sm">
-                        <caption className="bg-brand-50 px-3 py-2 text-left text-sm font-bold text-brand-800">
-                          Duração e valor
-                        </caption>
-                        <thead className="bg-brand-50/60 text-xs text-brand-700">
-                          <tr>
-                            <th scope="col" className="px-3 py-2 font-semibold">
-                              Duração
-                            </th>
-                            <th
-                              scope="col"
-                              className="px-3 py-2 text-right font-semibold"
-                            >
-                              Valor
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-brand-100">
-                          {CUSTOM_SERVICE_PRICING.map(({ duration, price }) => (
-                            <tr key={duration}>
-                              <th
-                                scope="row"
-                                className="px-3 py-2 font-medium text-slate-700"
-                              >
-                                {duration}
-                              </th>
-                              <td className="px-3 py-2 text-right font-extrabold text-slate-900">
-                                {formatBRL(price)}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      Orçamento grátis e sem compromisso.
-                    </p>
-                    <DialogFooter>
-                      <Button
-                        asChild
-                        className="h-11 rounded-xl bg-[#25D366] font-bold text-white hover:bg-[#1ebe5d]"
-                      >
-                        <a
-                          href={createCustomQuoteWhatsAppUrl(title)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <MessageCircle className="size-4" />
-                          Pedir pelo WhatsApp
-                        </a>
-                      </Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-4 w-full rounded-xl font-bold text-brand-700"
+                  onClick={() => onRequestQuote(title)}
+                >
+                  Ver orçamento
+                </Button>
               </div>
             </li>
           )
@@ -151,13 +75,12 @@ export function CustomServices() {
 
       <div className="mt-8 text-center">
         <Button
-          asChild
+          type="button"
+          onClick={() => onRequestQuote()}
           className="h-12 rounded-xl bg-[#25D366] px-7 font-extrabold text-white shadow-md hover:bg-[#1ebe5d]"
         >
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            <MessageCircle className="size-4" />
-            Pedir orçamento grátis pelo WhatsApp
-          </a>
+          <MessageCircle className="size-4" />
+          Pedir orçamento grátis
         </Button>
       </div>
     </section>
