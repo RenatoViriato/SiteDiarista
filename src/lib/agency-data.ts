@@ -215,6 +215,9 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: Home,
     title: "Diária residencial",
     description: "Um cuidado especial para sua casa e para a sua rotina.",
+    image: "/diaria-residencial.png",
+    imageAlt:
+      "Profissional de limpeza uniformizada com um cesto de produtos para cuidar da casa.",
   },
   {
     icon: HardHat,
