@@ -429,9 +429,19 @@ export function createBookingWhatsAppUrl(
 }
 
 export function createCustomQuoteWhatsAppUrl(serviceName?: string): string {
-  const message = serviceName
-    ? `Olá! Gostaria de um orçamento grátis e personalizado para: ${serviceName}.`
-    : "Olá! Gostaria de um orçamento grátis e personalizado. Podemos conversar sobre o serviço que preciso?";
+  const message = [
+    "RR - Casa em Ordem agradece seu contato.",
+    "Para facilitar e agilizar seu atendimento, pedimos que deixe as seguintes informações:",
+    "",
+    "👤 Nome:",
+    serviceName
+      ? `🧹 Serviço desejado: ${serviceName}`
+      : "🧹 Serviço desejado:",
+    "👥 Você é: Cliente ou Profissional?",
+    "📍 Bairro:",
+    "",
+    "Em instantes, estaremos atendendo você e dando continuidade ao seu atendimento. Agradecemos pela paciência!",
+  ].join("\n");
 
   return `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
