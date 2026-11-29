@@ -34,6 +34,7 @@ export function QuoteRequestDialog({
 }: QuoteRequestDialogProps) {
   const [name, setName] = useState("");
   const [serviceName, setServiceName] = useState(initialServiceName);
+  const [selectedDuration, setSelectedDuration] = useState("");
   const [contactType, setContactType] = useState<QuoteContactType | "">("");
   const [neighborhood, setNeighborhood] = useState("");
   const [formError, setFormError] = useState("");
@@ -43,10 +44,14 @@ export function QuoteRequestDialog({
 
     const trimmedName = name.trim();
     const trimmedNeighborhood = neighborhood.trim();
+    const selectedPricing = CUSTOM_SERVICE_PRICING.find(
+      ({ duration }) => duration === selectedDuration
+    );
 
     if (
       !trimmedName ||
       !serviceName ||
+      !selectedPricing ||
       !contactType ||
       !trimmedNeighborhood
     ) {
@@ -58,6 +63,8 @@ export function QuoteRequestDialog({
     const whatsappUrl = createCustomQuoteWhatsAppUrl({
       name: trimmedName,
       serviceName,
+      duration: selectedPricing.duration,
+      price: selectedPricing.price,
       contactType,
       neighborhood: trimmedNeighborhood,
     });
@@ -112,6 +119,27 @@ export function QuoteRequestDialog({
           </div>
 
           <div className="space-y-2">
+            <Label htmlFor="quote-pricing">💰 Duração e valor</Label>
+            <select
+              id="quote-pricing"
+              name="pricing"
+              required
+              value={selectedDuration}
+              onChange={(event) => setSelectedDuration(event.target.value)}
+              className="border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-md border px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px]"
+            >
+              <option value="" disabled>
+                Selecione a duração e o valor
+              </option>
+              {CUSTOM_SERVICE_PRICING.map(({ duration, price }) => (
+                <option key={duration} value={duration}>
+                  {duration} — {formatBRL(price)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2">
             <Label htmlFor="quote-contact-type">👥 Você é</Label>
             <select
               id="quote-contact-type"
@@ -149,44 +177,6 @@ export function QuoteRequestDialog({
               placeholder="Seu bairro"
             />
           </div>
-
-          {serviceName ? (
-            <div className="overflow-hidden rounded-xl border border-brand-100">
-              <table className="w-full text-left text-sm">
-                <caption className="bg-brand-50 px-3 py-2 text-left text-sm font-bold text-brand-800">
-                  Preços — {serviceName}
-                </caption>
-                <thead className="bg-brand-50/60 text-xs text-brand-700">
-                  <tr>
-                    <th scope="col" className="px-3 py-2 font-semibold">
-                      Duração
-                    </th>
-                    <th
-                      scope="col"
-                      className="px-3 py-2 text-right font-semibold"
-                    >
-                      Valor
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-brand-100">
-                  {CUSTOM_SERVICE_PRICING.map(({ duration, price }) => (
-                    <tr key={duration}>
-                      <th
-                        scope="row"
-                        className="px-3 py-2 font-medium text-slate-700"
-                      >
-                        {duration}
-                      </th>
-                      <td className="px-3 py-2 text-right font-extrabold text-slate-900">
-                        {formatBRL(price)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
 
           {formError ? (
             <p role="alert" className="text-sm font-medium text-red-600">

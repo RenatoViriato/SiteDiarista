@@ -433,6 +433,8 @@ export type QuoteContactType = "Cliente" | "Profissional";
 export interface CustomQuoteRequest {
   name: string;
   serviceName: string;
+  duration: string;
+  price: number;
   contactType: QuoteContactType;
   neighborhood: string;
 }
@@ -440,6 +442,8 @@ export interface CustomQuoteRequest {
 export function createCustomQuoteWhatsAppUrl({
   name,
   serviceName,
+  duration,
+  price,
   contactType,
   neighborhood,
 }: CustomQuoteRequest): string {
@@ -449,6 +453,8 @@ export function createCustomQuoteWhatsAppUrl({
     "",
     `👤 Nome: ${name}`,
     `🧹 Serviço desejado: ${serviceName}`,
+    `⏱️ Duração: ${duration}`,
+    `💰 Valor: ${formatBRL(price)}`,
     `👥 Você é: ${contactType}`,
     `📍 Bairro: ${neighborhood}`,
     "",
