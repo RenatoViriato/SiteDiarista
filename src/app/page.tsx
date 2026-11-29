@@ -6,6 +6,7 @@ import { Footer } from "@/components/agency/Footer";
 import { Hero } from "@/components/agency/Hero";
 import { Benefits } from "@/components/agency/Benefits";
 import { ServicesSection } from "@/components/agency/ServicesSection";
+import { CustomServices } from "@/components/agency/CustomServices";
 import { HowItWorks } from "@/components/agency/HowItWorks";
 import { CtaBanner } from "@/components/agency/CtaBanner";
 import { ContactSection } from "@/components/agency/ContactSection";
@@ -84,6 +85,7 @@ export default function Home() {
             />
             <Benefits />
             <ServicesSection onSelect={(serviceId) => goBooking(serviceId)} />
+            <CustomServices />
             <HowItWorks />
             <CtaBanner onGoBooking={() => goBooking()} />
             <ContactSection />
