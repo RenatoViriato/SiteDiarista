@@ -1,66 +1,19 @@
 "use client";
 
-import {
-  Building2,
-  HardHat,
-  Heart,
-  Home,
-  MessageCircle,
-  SprayCan,
-  Users,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BOOKING_WHATSAPP_NUMBER } from "@/lib/agency-data";
-
-const CUSTOM_SERVICES: {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}[] = [
-  {
-    icon: SprayCan,
-    title: "Total Service",
-    description: "Levamos tudo o que é necessário para realizar a limpeza.",
-  },
-  {
-    icon: Building2,
-    title: "Diária comercial",
-    description: "Limpeza para escritórios e espaços comerciais, sob medida.",
-  },
-  {
-    icon: Home,
-    title: "Diária residencial",
-    description: "Um cuidado especial para sua casa e para a sua rotina.",
-  },
-  {
-    icon: HardHat,
-    title: "Diária pós-obra",
-    description: "A limpeza que seu espaço precisa depois da reforma.",
-  },
-  {
-    icon: Heart,
-    title: "Cuidador de idosos",
-    description:
-      "Acompanhamento e apoio à rotina, alinhados com as necessidades da família.",
-  },
-  {
-    icon: Users,
-    title: "Amigo Feliz — filho ou neto de aluguel",
-    description:
-      "Companhia para conversar, fazer atividades e compartilhar bons momentos.",
-  },
-];
-
-const quoteMessage =
-  "Olá! Gostaria de um orçamento grátis e personalizado. Podemos conversar sobre o serviço que preciso?";
+import {
+  createCustomQuoteWhatsAppUrl,
+  CUSTOM_SERVICES,
+} from "@/lib/agency-data";
 
 /** Serviços personalizados que precisam de orçamento direto com a equipe. */
 export function CustomServices() {
-  const whatsappUrl = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(quoteMessage)}`;
+  const whatsappUrl = createCustomQuoteWhatsAppUrl();
 
   return (
     <section
+      id="servicos"
       aria-label="Serviços personalizados"
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20"
     >
@@ -93,6 +46,14 @@ export function CustomServices() {
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
+            <a
+              href={createCustomQuoteWhatsAppUrl(title)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm font-bold text-brand-700 underline-offset-4 hover:underline"
+            >
+              Pedir orçamento
+            </a>
           </li>
         ))}
       </ul>

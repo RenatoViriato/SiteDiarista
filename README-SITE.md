@@ -1,8 +1,7 @@
-# R&R Casa em Ordem — Limpeza Profissional · Site de Agendamento
+# R&R Casa em Ordem — Limpeza Profissional · Orçamentos personalizados
 
 Site completo (front-end) da **R&R Casa em Ordem — Limpeza Profissional**, com slogan
-"Sua casa limpa, seu tempo livre" e fluxo de agendamento em 7 passos:
-Serviço → Duração → Data → Horário → Seus dados → Resumo → Confirmação.
+"Sua casa limpa, seu tempo livre" e solicitação de orçamento personalizado pelo WhatsApp.
 
 ---
 
@@ -26,10 +25,9 @@ bun run start      # servidor standalone em localhost:3000
 
 | Caminho | O que é |
 |---|---|
-| `src/app/page.tsx` | Página única (SPA) com as seções e o fluxo de agendamento |
-| `src/lib/agency-data.ts` | Serviços, preços, horários, disponibilidade simulada e funções de agendamento/WhatsApp |
+| `src/app/page.tsx` | Página inicial com serviços personalizados e chamadas para orçamento pelo WhatsApp |
+| `src/lib/agency-data.ts` | Catálogo de serviços personalizados e geração de links para orçamento no WhatsApp |
 | `src/components/agency/` | Header, Hero, Serviços, Como funciona, Benefícios, Contato, Rodapé |
-| `src/components/agency/booking/` | Passos do agendamento (7 etapas + tela de sucesso) |
 | `public/logo-renata.png` | **Logo do site** (também usada como favicon) |
 | `src/app/globals.css` | Cores do tema (paleta `brand-*`) e fontes |
 
@@ -45,13 +43,12 @@ bun run start      # servidor standalone em localhost:3000
 python3 scripts/brand_from_logo.py caminho/da/sua-logo.png public/logo-renata.png
 ```
 
-### Agendamento e WhatsApp
+### Orçamentos pelo WhatsApp
 
-`submitBooking()` registra a solicitação pela API em `src/app/api/bookings/route.ts`.
-Após o registro, a tela de confirmação oferece um link para enviar os dados
-preenchidos pelo WhatsApp. O cliente ainda precisa tocar em **Enviar** no
-WhatsApp para concluir o contato. Se o registro falhar, o fluxo também oferece
-essa opção diretamente.
+Os serviços personalizados estão definidos em `CUSTOM_SERVICES` dentro de
+`src/lib/agency-data.ts`. Os botões abrem uma conversa no WhatsApp com uma
+mensagem de orçamento grátis; o cliente pode revisar e enviar a mensagem pelo
+próprio aplicativo.
 
 ---
 

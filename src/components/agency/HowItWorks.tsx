@@ -2,10 +2,9 @@
 
 import { motion } from "framer-motion";
 import {
-  CalendarClock,
   CheckCircle2,
   ClipboardList,
-  MousePointerClick,
+  MessageCircle,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -17,37 +16,31 @@ interface Step {
 
 const STEPS: Step[] = [
   {
-    icon: MousePointerClick,
-    title: "Escolha o serviço",
+    icon: MessageCircle,
+    title: "Conte o que precisa",
     description:
-      "Da limpeza residencial à pós-obra: selecione o tipo de atendimento e a duração ideal para o seu momento.",
-  },
-  {
-    icon: CalendarClock,
-    title: "Selecione data e horário",
-    description:
-      "Veja os horários disponíveis na agenda e escolha o melhor dia para receber a diarista.",
+      "Fale com nossa equipe sobre limpeza, cuidado ou companhia e conte os detalhes do que você precisa.",
   },
   {
     icon: ClipboardList,
-    title: "Informe seus dados",
+    title: "Receba seu orçamento grátis",
     description:
-      "Preencha nome, WhatsApp e o endereço do atendimento. Suas informações ficam salvas para futuras visitas.",
+      "Preparamos uma proposta personalizada, sem custo e sem compromisso.",
   },
   {
     icon: CheckCircle2,
-    title: "Confirme e pronto",
+    title: "Combine pelo WhatsApp",
     description:
-      "Nossa equipe confirma tudo pelo WhatsApp e a diarista chega no dia e hora combinados, no horário.",
+      "Tire suas dúvidas e alinhe os detalhes do serviço e a disponibilidade diretamente com a equipe.",
   },
 ];
 
-/** Seção "Como funciona": passo a passo do agendamento. */
+/** Seção "Como funciona": solicitação de orçamento personalizado. */
 export function HowItWorks() {
   return (
     <section
       id="como-funciona"
-      aria-label="Como funciona o agendamento"
+      aria-label="Como pedir um orçamento"
       className="scroll-mt-20 mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20"
     >
       <div className="mx-auto max-w-2xl text-center">
@@ -55,15 +48,15 @@ export function HowItWorks() {
           Como funciona
         </span>
         <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          Agendar leva menos de 3 minutos
+          Seu atendimento personalizado em 3 passos
         </h2>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          Sem cadastro complicado e sem compromisso: você pede a solicitação e
-          nós confirmamos a disponibilidade.
+          Sem formulário complicado: explique o que precisa e receba uma
+          proposta feita para você.
         </p>
       </div>
 
-      <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {STEPS.map((step, index) => {
           const Icon = step.icon;
           return (

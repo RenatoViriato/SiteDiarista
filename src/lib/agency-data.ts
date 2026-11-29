@@ -1,16 +1,19 @@
 /**
  * Camada de dados e regras de negócio da Agência de Diaristas.
  *
- * Serviços e disponibilidade são definidos/simulados neste arquivo.
- * Os agendamentos são registrados pela API /api/bookings e enviados ao
- * WhatsApp por um link wa.me preenchido para o cliente.
+ * Serviços personalizados e links de orçamento para o WhatsApp.
+ * O catálogo e a API de agendamento tradicionais são mantidos apenas para
+ * compatibilidade com o fluxo legado, fora da navegação principal do site.
  */
 
 import type { LucideIcon } from "lucide-react";
 import {
+  Building2,
+  Heart,
   Home,
   SprayCan,
   HardHat,
+  Users,
 } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -174,6 +177,47 @@ export const SERVICES: Service[] = [
         price: 250,
       },
     ],
+  },
+];
+
+export interface CustomServiceOption {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export const CUSTOM_SERVICES: CustomServiceOption[] = [
+  {
+    icon: SprayCan,
+    title: "Total Service",
+    description: "Levamos tudo o que é necessário para realizar a limpeza.",
+  },
+  {
+    icon: Building2,
+    title: "Diária comercial",
+    description: "Limpeza para escritórios e espaços comerciais, sob medida.",
+  },
+  {
+    icon: Home,
+    title: "Diária residencial",
+    description: "Um cuidado especial para sua casa e para a sua rotina.",
+  },
+  {
+    icon: HardHat,
+    title: "Diária pós-obra",
+    description: "A limpeza que seu espaço precisa depois da reforma.",
+  },
+  {
+    icon: Heart,
+    title: "Cuidador de idosos",
+    description:
+      "Acompanhamento e apoio à rotina, alinhados com as necessidades da família.",
+  },
+  {
+    icon: Users,
+    title: "Amigo Feliz — filho ou neto de aluguel",
+    description:
+      "Companhia para conversar, fazer atividades e compartilhar bons momentos.",
   },
 ];
 
@@ -357,6 +401,14 @@ export function createBookingWhatsAppUrl(
       ? [`Observações: ${booking.customer.notes.trim()}`]
       : []),
   ].join("\n");
+
+  return `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export function createCustomQuoteWhatsAppUrl(serviceName?: string): string {
+  const message = serviceName
+    ? `Olá! Gostaria de um orçamento grátis e personalizado para: ${serviceName}.`
+    : "Olá! Gostaria de um orçamento grátis e personalizado. Podemos conversar sobre o serviço que preciso?";
 
   return `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

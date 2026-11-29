@@ -7,9 +7,9 @@ import { BOOKING_WHATSAPP_NUMBER } from "@/lib/agency-data";
 const CONTACT_ITEMS = [
   {
     icon: MessageCircle,
-    title: "Dúvidas e agendamentos",
+    title: "Dúvidas e orçamento",
     value: "(21) 97189-6013",
-    hint: "WhatsApp — serviços, preços e disponibilidade",
+    hint: "WhatsApp — orçamento grátis e serviços personalizados",
     href: `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`,
   },
   {
@@ -23,7 +23,7 @@ const CONTACT_ITEMS = [
     icon: Clock,
     title: "Horário de atendimento",
     value: "8h às 18h",
-    hint: "Agendamentos online 24h por dia",
+    hint: "Envie seu pedido pelo WhatsApp",
   },
   {
     icon: MapPin,

@@ -3,21 +3,20 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  BadgeCheck,
-  CalendarCheck,
   CheckCircle2,
+  MessageCircle,
   ShieldCheck,
   Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { createCustomQuoteWhatsAppUrl } from "@/lib/agency-data";
 
 interface HeroProps {
-  onGoBooking: () => void;
   onGoServices: () => void;
 }
 
 /** Seção de abertura: promessa da marca, chamada principal e prova social. */
-export function Hero({ onGoBooking, onGoServices }: HeroProps) {
+export function Hero({ onGoServices }: HeroProps) {
   return (
     <section
       id="inicio"
@@ -41,8 +40,8 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
-            <CalendarCheck className="size-3.5" />
-            Agendamento online em minutos
+            <MessageCircle className="size-3.5" />
+            Orçamento grátis pelo WhatsApp
           </span>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl">
@@ -68,19 +67,25 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
           </h1>
 
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Agende diaristas profissionais e verificadas para a limpeza da sua
-            casa, com opções para cada necessidade. Simples, seguro e sem
-            complicação — você escolhe o dia, a hora e o serviço.
+            Conte o que você precisa e receba uma proposta personalizada para
+            limpeza, cuidado ou companhia. Simples, seguro e direto pelo
+            WhatsApp.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
-              onClick={onGoBooking}
+              asChild
               size="lg"
               className="h-12 rounded-xl px-7 text-base font-bold shadow-lg shadow-brand-600/25 transition-transform hover:-translate-y-0.5"
             >
-              Agendar uma diarista
-              <ArrowRight className="size-4.5" />
+              <a
+                href={createCustomQuoteWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pedir orçamento grátis
+                <ArrowRight className="size-4.5" />
+              </a>
             </Button>
             <Button
               onClick={onGoServices}
@@ -108,7 +113,7 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
           </ul>
         </motion.div>
 
-        {/* Composição visual: cartão de agendamento + profissional */}
+        {/* Cartão visual para destacar a proposta personalizada */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -120,13 +125,13 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
-                  Próximo agendamento
+                  Atendimento personalizado
                 </p>
                 <p className="mt-1 text-lg font-extrabold text-slate-900">
-                  Diária residencial
+                  Do seu jeito
                 </p>
                 <p className="text-sm font-medium text-muted-foreground">
-                  Sexta-feira, a partir das 08:00
+                  Orçamento grátis pelo WhatsApp
                 </p>
               </div>
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
@@ -136,24 +141,23 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
 
             <div className="mt-5 flex items-center gap-3 rounded-2xl bg-brand-50/80 p-4">
               <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-base font-extrabold text-white">
-                MS
+                R&amp;R
               </span>
               <div className="min-w-0">
-                <p className="flex items-center gap-1.5 text-sm font-extrabold text-slate-800">
-                  Maria Silva
-                  <BadgeCheck className="size-4 shrink-0 text-brand-600" />
+                <p className="text-sm font-extrabold text-slate-800">
+                  Equipe R&amp;R Casa em Ordem
                 </p>
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Diarista verificada • ★ 4,9 (312 avaliações)
+                  Conte o que você precisa
                 </p>
               </div>
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2 text-center">
               {[
-                { label: "Duração", value: "6 horas" },
-                { label: "Endereço", value: "Seu lar" },
-                { label: "Status", value: "Confirmado" },
+                { label: "Serviço", value: "Personalizado" },
+                { label: "Orçamento", value: "Grátis" },
+                { label: "Contato", value: "WhatsApp" },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -177,9 +181,9 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
             className="absolute -bottom-5 -left-3 rounded-2xl border border-brand-100 bg-white px-4 py-3 shadow-lg shadow-brand-900/5 sm:-left-8"
           >
             <p className="text-xs font-semibold text-muted-foreground">
-              Casas limpas este mês
+              Proposta sob medida
             </p>
-            <p className="text-lg font-extrabold text-brand-700">+150 ✓</p>
+            <p className="text-lg font-extrabold text-brand-700">Sem custo ✓</p>
           </motion.div>
         </motion.div>
       </div>

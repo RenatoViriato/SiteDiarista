@@ -3,15 +3,18 @@
 import { Clock, Mail, MapPin, MessageCircle, Users } from "lucide-react";
 import { Brand } from "@/components/agency/Brand";
 import type { SectionId } from "@/components/agency/types";
-import { BOOKING_WHATSAPP_NUMBER, SERVICES } from "@/lib/agency-data";
+import {
+  BOOKING_WHATSAPP_NUMBER,
+  createCustomQuoteWhatsAppUrl,
+  CUSTOM_SERVICES,
+} from "@/lib/agency-data";
 
 interface FooterProps {
   onGoSection: (id: SectionId) => void;
-  onGoBookingWithService: (serviceId: string) => void;
 }
 
 /** Rodapé com links rápidos, serviços e contato. */
-export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
+export function Footer({ onGoSection }: FooterProps) {
   const year = new Date().getFullYear();
 
   const navLinks: { id: SectionId; label: string }[] = [
@@ -27,8 +30,8 @@ export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
         <div>
           <Brand />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Sua casa limpa, seu tempo livre. Conectamos você a diaristas
-            verificadas e experientes com agendamento simples e transparente.
+            Sua casa limpa, seu tempo livre. Oferecemos serviços personalizados
+            com orçamento grátis direto pelo WhatsApp.
           </p>
         </div>
 
@@ -53,18 +56,19 @@ export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
 
         <nav aria-label="Serviços no rodapé">
           <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
-            Serviços
+            Serviços personalizados
           </h3>
           <ul className="mt-4 space-y-2.5">
-            {SERVICES.map((service) => (
-              <li key={service.id}>
-                <button
-                  type="button"
-                  onClick={() => onGoBookingWithService(service.id)}
-                  className="text-left text-sm font-medium text-muted-foreground transition-colors hover:text-brand-700"
+            {CUSTOM_SERVICES.map((service) => (
+              <li key={service.title}>
+                <a
+                  href={createCustomQuoteWhatsAppUrl(service.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-700"
                 >
-                  {service.name}
-                </button>
+                  {service.title}
+                </a>
               </li>
             ))}
           </ul>
@@ -84,7 +88,7 @@ export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
                 className="transition-colors hover:text-brand-700"
               >
                 (21) 97189-6013 — WhatsApp
-                <span className="block text-xs">Dúvidas e agendamentos</span>
+                <span className="block text-xs">Orçamentos e serviços personalizados</span>
               </a>
             </li>
             <li className="flex items-start gap-2.5">
@@ -118,7 +122,7 @@ export function Footer({ onGoSection, onGoBookingWithService }: FooterProps) {
       <div className="border-t border-brand-100">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-muted-foreground sm:flex-row sm:px-6 sm:text-left">
           <p>© {year} R&amp;R Casa em Ordem — Limpeza Profissional. Todos os direitos reservados.</p>
-          <p>Profissionais verificadas • Agendamento sem compromisso</p>
+          <p>Orçamento grátis • atendimento personalizado</p>
         </div>
       </div>
     </footer>

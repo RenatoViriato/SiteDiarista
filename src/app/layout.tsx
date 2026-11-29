@@ -16,11 +16,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "R&R Casa em Ordem — Limpeza Profissional | Sua casa limpa, seu tempo livre",
   description:
-    "Agende diaristas profissionais e verificadas para limpeza residencial, pesada e pós-obra, com serviços personalizados e orçamento grátis pelo WhatsApp.",
+    "Peça um orçamento grátis para serviços personalizados de limpeza, cuidado e companhia diretamente pelo WhatsApp.",
   keywords: [
     "diarista",
     "limpeza",
-    "agendamento",
+    "orçamento grátis",
+    "serviços personalizados",
     "limpeza residencial",
     "limpeza pós-obra",
     "agência de diaristas",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "R&R Casa em Ordem — Limpeza Profissional",
     description:
-      "Sua casa limpa, seu tempo livre. Agende uma diarista profissional em minutos.",
+      "Sua casa limpa, seu tempo livre. Peça um orçamento grátis e personalizado pelo WhatsApp.",
     siteName: "R&R Casa em Ordem",
     type: "website",
     locale: "pt_BR",

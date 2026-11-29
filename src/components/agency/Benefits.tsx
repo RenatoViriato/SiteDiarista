@@ -42,9 +42,9 @@ const BENEFITS: Benefit[] = [
   },
   {
     icon: CalendarCheck2,
-    title: "Agendamento fácil",
+    title: "Atendimento fácil",
     description:
-      "Diária avulsa, semanal ou quinzenal. Você escolhe o melhor dia e horário, e mantemos a mesma profissional sempre que possível. Sua rotina, do seu jeito.",
+      "Diária avulsa, semanal ou quinzenal. Você combina o melhor dia e horário diretamente com a equipe pelo WhatsApp. Sua rotina, do seu jeito.",
     tone: "deep",
   },
 ];
@@ -55,7 +55,7 @@ export function Benefits() {
     <section aria-label="Benefícios" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          Por que agendar com a R&amp;R Casa em Ordem?
+          Por que escolher a R&amp;R Casa em Ordem?
         </h2>
         <p className="mt-3 text-base leading-relaxed text-muted-foreground">
           Cuidamos da sua casa com o mesmo capricho que você teria — e ainda
