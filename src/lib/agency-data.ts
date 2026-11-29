@@ -223,6 +223,9 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: HardHat,
     title: "Diária pós-obra",
     description: "A limpeza que seu espaço precisa depois da reforma.",
+    image: "/diaria-pos-obra.png",
+    imageAlt:
+      "Profissionais uniformizadas limpando o piso de um imóvel após uma obra.",
   },
   {
     icon: Heart,
