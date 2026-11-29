@@ -69,8 +69,8 @@ export function Hero({ onGoBooking, onGoServices }: HeroProps) {
 
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             Agende diaristas profissionais e verificadas para a limpeza da sua
-            casa, apartamento ou escritório. Simples, seguro e sem complicação
-            — você escolhe o dia, a hora e o serviço.
+            casa, com opções para cada necessidade. Simples, seguro e sem
+            complicação — você escolhe o dia, a hora e o serviço.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

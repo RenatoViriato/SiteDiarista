@@ -11,9 +11,6 @@ import {
   Home,
   SprayCan,
   HardHat,
-  Building2,
-  Briefcase,
-  Shirt,
 } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -173,97 +170,7 @@ export const SERVICES: Service[] = [
       {
         id: "obra-8h",
         label: "8 horas",
-        description: "Casa ou apartamento inteiro após a obra",
-        price: 250,
-      },
-    ],
-  },
-  {
-    id: "limpeza-apartamento",
-    name: "Limpeza de apartamento",
-    description:
-      "Rotina de limpeza ideal para apartamentos, compacta e eficiente.",
-    icon: Building2,
-    startingPrice: 180,
-    image: "/limpeza-apartamento.png",
-    imageAlt: "Profissional limpando a mesa de uma sala de apartamento",
-    durations: [
-      {
-        id: "apt-4h",
-        label: "4 horas",
-        description: "Apartamento de 1 a 2 quartos",
-        price: 180,
-      },
-      {
-        id: "apt-6h",
-        label: "6 horas",
-        description: "Apartamento de 3 quartos ou mais",
-        price: 220,
-      },
-      {
-        id: "apt-8h",
-        label: "8 horas",
-        description: "Apartamento inteiro impecável, com calma e capricho",
-        price: 250,
-      },
-    ],
-  },
-  {
-    id: "limpeza-escritorio",
-    name: "Limpeza de escritório",
-    description:
-      "Ambientes de trabalho limpos e organizados para equipe e clientes.",
-    icon: Briefcase,
-    startingPrice: 180,
-    image: "/limpeza-escritorio.png",
-    imageAlt: "Profissional com materiais de limpeza em um escritório",
-    durations: [
-      {
-        id: "esc-4h",
-        label: "4 horas",
-        description: "Escritórios pequenos e salas comerciais",
-        price: 180,
-      },
-      {
-        id: "esc-6h",
-        label: "6 horas",
-        description: "Escritórios médios com estações de trabalho",
-        price: 220,
-      },
-      {
-        id: "esc-8h",
-        label: "8 horas",
-        description: "Escritórios grandes e salas compartilhadas",
-        price: 250,
-      },
-    ],
-  },
-  {
-    id: "passadoria-roupas",
-    name: "Passadoria de roupas",
-    description:
-      "Roupas passadas com cuidado, do uso diário às peças especiais.",
-    icon: Shirt,
-    startingPrice: 180,
-    image: "/passadoria-roupas.png",
-    imageAlt: "Roupa sendo passada a ferro ao lado de toalhas dobradas",
-    durations: [
-      {
-        id: "pas-4h",
-        label: "4 horas",
-        description: "Roupas do dia a dia e volume pequeno",
-        price: 180,
-      },
-      {
-        id: "pas-6h",
-        label: "6 horas",
-        description: "Roupas do dia a dia e cama, mesa e banho",
-        price: 220,
-      },
-      {
-        id: "pas-8h",
-        label: "8 horas",
-        description: "Volume grande, incluindo peças especiais",
+        description: "Imóvel inteiro após a obra",
         price: 250,
       },
     ],

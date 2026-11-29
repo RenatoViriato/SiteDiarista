@@ -24,7 +24,7 @@ export function ServicesSection({ onSelect }: ServicesSectionProps) {
             Escolha o que sua casa ou empresa precisa
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Seis tipos de atendimento, preços transparentes e diaristas prontas
+            Três tipos de atendimento, preços transparentes e diaristas prontas
             para agir. Clique em selecionar para começar o agendamento.
           </p>
         </div>

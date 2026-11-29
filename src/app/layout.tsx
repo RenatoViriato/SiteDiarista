@@ -16,14 +16,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "R&R Casa em Ordem — Limpeza Profissional | Sua casa limpa, seu tempo livre",
   description:
-    "Agende diaristas profissionais e verificadas: limpeza residencial, pesada, pós-obra, apartamento, escritório e passadoria. Agendamento online rápido e sem complicação.",
+    "Agende diaristas profissionais e verificadas para limpeza residencial, pesada e pós-obra, com serviços personalizados e orçamento grátis pelo WhatsApp.",
   keywords: [
     "diarista",
     "limpeza",
     "agendamento",
     "limpeza residencial",
     "limpeza pós-obra",
-    "passadoria",
     "agência de diaristas",
   ],
   authors: [{ name: "R&R Casa em Ordem — Limpeza Profissional" }],
