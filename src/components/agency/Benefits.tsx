@@ -35,7 +35,7 @@ const BENEFITS: Benefit[] = [
   },
   {
     icon: ShieldCheck,
-    title: "Segurança e garantia",
+    title: "3. Segurança e garantia",
     description:
       "Profissionais identificadas, uniformizadas e com suporte presente durante toda a faxina. Sua casa e sua tranquilidade em boas mãos.",
     tone: "navy",
