@@ -2,15 +2,23 @@
 
 import { motion } from "framer-motion";
 import { Clock, MapPin, MessageCircle, Users } from "lucide-react";
-import { BOOKING_WHATSAPP_NUMBER } from "@/lib/agency-data";
 
-const CONTACT_ITEMS = [
+interface ContactItem {
+  icon: typeof MessageCircle | typeof Users | typeof Clock | typeof MapPin;
+  title: string;
+  value: string;
+  hint: string;
+  href?: string;
+  isQuoteRequest?: boolean;
+}
+
+const CONTACT_ITEMS: ContactItem[] = [
   {
     icon: MessageCircle,
     title: "Dúvidas e orçamento",
     value: "(21) 97189-6013",
     hint: "WhatsApp — orçamento grátis e serviços personalizados",
-    href: `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`,
+    isQuoteRequest: true,
   },
   {
     icon: Users,
@@ -34,7 +42,11 @@ const CONTACT_ITEMS = [
 ];
 
 /** Seção de contato com canais da agência. */
-export function ContactSection() {
+export function ContactSection({
+  onRequestQuote,
+}: {
+  onRequestQuote: () => void;
+}) {
   return (
     <section
       id="contato"
@@ -86,7 +98,16 @@ export function ContactSection() {
                 transition={{ duration: 0.4, delay: index * 0.07, ease: "easeOut" }}
                 className="rounded-2xl border border-brand-100 bg-white p-6 shadow-sm"
               >
-                {item.href ? (
+                {item.isQuoteRequest ? (
+                  <button
+                    type="button"
+                    onClick={onRequestQuote}
+                    className="block w-full rounded-2xl text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    aria-label={`Solicitar orçamento pelo WhatsApp: ${item.value}`}
+                  >
+                    {content}
+                  </button>
+                ) : item.href ? (
                   <a
                     href={item.href}
                     target="_blank"

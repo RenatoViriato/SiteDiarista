@@ -48,7 +48,7 @@ export default function Home() {
         <CustomServices onRequestQuote={openQuoteDialog} />
         <HowItWorks />
         <CtaBanner onRequestQuote={openQuoteDialog} />
-        <ContactSection />
+        <ContactSection onRequestQuote={() => openQuoteDialog()} />
       </main>
 
       <Footer
