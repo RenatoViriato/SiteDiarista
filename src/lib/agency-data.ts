@@ -207,6 +207,9 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: Building2,
     title: "Diária comercial",
     description: "Limpeza para escritórios e espaços comerciais, sob medida.",
+    image: "/diaria-comercial.png",
+    imageAlt:
+      "Profissional uniformizada limpando uma mesa em um escritório.",
   },
   {
     icon: Home,
