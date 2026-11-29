@@ -82,6 +82,7 @@ export interface TimeSlot {
 }
 
 export const BOOKING_WHATSAPP_NUMBER = "5521971896013";
+export const PROFESSIONAL_WHATSAPP_NUMBER = "5521995649813";
 
 /* ──────────────────────────── Serviços ───────────────────────────── */
 
@@ -447,6 +448,10 @@ export function createCustomQuoteWhatsAppUrl({
   contactType,
   neighborhood,
 }: CustomQuoteRequest): string {
+  const whatsappNumber =
+    contactType === "Cliente"
+      ? BOOKING_WHATSAPP_NUMBER
+      : PROFESSIONAL_WHATSAPP_NUMBER;
   const message = [
     "RR - Casa em Ordem agradece seu contato.",
     "Para facilitar e agilizar seu atendimento, pedimos que deixe as seguintes informações:",
@@ -461,7 +466,7 @@ export function createCustomQuoteWhatsAppUrl({
     "Em instantes, estaremos atendendo você e dando continuidade ao seu atendimento. Agradecemos pela paciência!",
   ].join("\n");
 
-  return `https://wa.me/${BOOKING_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 /* ───────────────────── Envio do agendamento ──────────────────────── */

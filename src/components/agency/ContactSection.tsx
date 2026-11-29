@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Clock, MapPin, MessageCircle, Users } from "lucide-react";
+import { PROFESSIONAL_WHATSAPP_NUMBER } from "@/lib/agency-data";
 
 interface ContactItem {
   icon: typeof MessageCircle | typeof Users | typeof Clock | typeof MapPin;
@@ -25,7 +26,7 @@ const CONTACT_ITEMS: ContactItem[] = [
     title: "Faça parte da equipe",
     value: "(21) 99564-9813",
     hint: "WhatsApp — envie sua mensagem e junte-se ao time",
-    href: "https://wa.me/5521995649813",
+    href: `https://wa.me/${PROFESSIONAL_WHATSAPP_NUMBER}`,
   },
   {
     icon: Clock,

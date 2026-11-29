@@ -6,6 +6,7 @@ import type { SectionId } from "@/components/agency/types";
 import {
   BOOKING_WHATSAPP_NUMBER,
   CUSTOM_SERVICES,
+  PROFESSIONAL_WHATSAPP_NUMBER,
 } from "@/lib/agency-data";
 
 interface FooterProps {
@@ -93,7 +94,7 @@ export function Footer({ onGoSection, onRequestQuote }: FooterProps) {
             <li className="flex items-start gap-2.5">
               <Users className="mt-0.5 size-4 shrink-0 text-brand-600" />
               <a
-                href="https://wa.me/5521995649813"
+                href={`https://wa.me/${PROFESSIONAL_WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-brand-700"
