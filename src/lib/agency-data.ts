@@ -27,7 +27,7 @@ import { ptBR } from "date-fns/locale";
 
 export interface DurationOption {
   id: string;
-  /** Ex.: "4 horas", "Diária completa (8h)" */
+  /** Ex.: "4 horas", "6 horas", "8 horas" */
   label: string;
   description: string;
   price: number;
@@ -115,7 +115,7 @@ export const SERVICES: Service[] = [
       },
       {
         id: "res-8h",
-        label: "Diária completa (8h)",
+        label: "8 horas",
         description: "Casa inteira impecável, com calma e capricho",
         price: 250,
       },
@@ -127,27 +127,27 @@ export const SERVICES: Service[] = [
     description:
       "Higienização profunda contra gordura, mofo e acúmulo em cantos difíceis.",
     icon: SprayCan,
-    startingPrice: 240,
+    startingPrice: 180,
     image: "/limpeza-pesada.png",
     imageAlt: "Profissional usando luvas para limpar uma superfície durante uma limpeza pesada",
     durations: [
       {
+        id: "pes-4h",
+        label: "4 horas",
+        description: "Limpeza pesada em ambientes específicos",
+        price: 180,
+      },
+      {
         id: "pes-6h",
         label: "6 horas",
         description: "Cozinha e banheiros com atenção redobrada",
-        price: 240,
+        price: 220,
       },
       {
         id: "pes-8h",
-        label: "Diária completa (8h)",
+        label: "8 horas",
         description: "Limpeza profunda em toda a casa",
-        price: 290,
-      },
-      {
-        id: "pes-12h",
-        label: "Diária dupla (12h)",
-        description: "Para limpeza pesada em ambientes grandes",
-        price: 380,
+        price: 250,
       },
     ],
   },
@@ -157,27 +157,27 @@ export const SERVICES: Service[] = [
     description:
       "Remoção de poeira fina, resíduos e detritos após reformas e obras.",
     icon: HardHat,
-    startingPrice: 380,
+    startingPrice: 180,
     image: "/limpeza-pos-obra.png",
     imageAlt: "Profissional varrendo resíduos em um imóvel após uma obra",
     durations: [
       {
+        id: "obra-4h",
+        label: "4 horas",
+        description: "Limpeza pós-obra em ambientes compactos",
+        price: 180,
+      },
+      {
         id: "obra-6h",
         label: "6 horas",
         description: "Ambientes compactos recém-reformados",
-        price: 380,
+        price: 220,
       },
       {
         id: "obra-8h",
-        label: "Diária completa (8h)",
+        label: "8 horas",
         description: "Casa ou apartamento inteiro após a obra",
-        price: 450,
-      },
-      {
-        id: "obra-12h",
-        label: "Diária dupla (12h)",
-        description: "Reformas grandes com muito resíduo",
-        price: 560,
+        price: 250,
       },
     ],
   },
@@ -205,7 +205,7 @@ export const SERVICES: Service[] = [
       },
       {
         id: "apt-8h",
-        label: "Diária completa (8h)",
+        label: "8 horas",
         description: "Apartamento inteiro impecável, com calma e capricho",
         price: 250,
       },
@@ -217,7 +217,7 @@ export const SERVICES: Service[] = [
     description:
       "Ambientes de trabalho limpos e organizados para equipe e clientes.",
     icon: Briefcase,
-    startingPrice: 190,
+    startingPrice: 180,
     image: "/limpeza-escritorio.png",
     imageAlt: "Profissional com materiais de limpeza em um escritório",
     durations: [
@@ -225,19 +225,19 @@ export const SERVICES: Service[] = [
         id: "esc-4h",
         label: "4 horas",
         description: "Escritórios pequenos e salas comerciais",
-        price: 190,
+        price: 180,
       },
       {
         id: "esc-6h",
         label: "6 horas",
         description: "Escritórios médios com estações de trabalho",
-        price: 230,
+        price: 220,
       },
       {
         id: "esc-8h",
-        label: "Diária completa (8h)",
+        label: "8 horas",
         description: "Escritórios grandes e salas compartilhadas",
-        price: 280,
+        price: 250,
       },
     ],
   },
@@ -247,27 +247,27 @@ export const SERVICES: Service[] = [
     description:
       "Roupas passadas com cuidado, do uso diário às peças especiais.",
     icon: Shirt,
-    startingPrice: 90,
+    startingPrice: 180,
     image: "/passadoria-roupas.png",
     imageAlt: "Roupa sendo passada a ferro ao lado de toalhas dobradas",
     durations: [
       {
-        id: "pas-2h",
-        label: "2 horas",
-        description: "Uma cesta de roupas do dia a dia",
-        price: 90,
-      },
-      {
-        id: "pas-3h",
-        label: "3 horas",
-        description: "Roupas do dia a dia e cama/mesa/banho",
-        price: 120,
-      },
-      {
         id: "pas-4h",
         label: "4 horas",
+        description: "Roupas do dia a dia e volume pequeno",
+        price: 180,
+      },
+      {
+        id: "pas-6h",
+        label: "6 horas",
+        description: "Roupas do dia a dia e cama, mesa e banho",
+        price: 220,
+      },
+      {
+        id: "pas-8h",
+        label: "8 horas",
         description: "Volume grande, incluindo peças especiais",
-        price: 150,
+        price: 250,
       },
     ],
   },
