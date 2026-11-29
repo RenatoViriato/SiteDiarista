@@ -184,6 +184,8 @@ export interface CustomServiceOption {
   icon: LucideIcon;
   title: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const CUSTOM_SERVICE_PRICING = [
@@ -197,6 +199,9 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: SprayCan,
     title: "Total Service",
     description: "Levamos tudo o que é necessário para realizar a limpeza.",
+    image: "/total-service.png",
+    imageAlt:
+      "Profissional uniformizada ao lado de um carrinho amarelo com materiais de limpeza da R&R.",
   },
   {
     icon: Building2,
