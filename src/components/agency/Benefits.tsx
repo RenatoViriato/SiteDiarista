@@ -28,7 +28,7 @@ const BENEFITS: Benefit[] = [
   },
   {
     icon: Zap,
-    title: "Praticidade total",
+    title: "2. Praticidade total",
     description:
       "Agende em 2 minutos direto pelo WhatsApp. Sem ligação, sem cadastro complicado. Você fala o que precisa e a gente resolve. Simples e rápido.",
     tone: "gold",
