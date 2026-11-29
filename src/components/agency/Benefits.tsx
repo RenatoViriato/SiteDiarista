@@ -23,28 +23,28 @@ const BENEFITS: Benefit[] = [
     icon: BadgeCheck,
     title: "Profissionais de confiança",
     description:
-      "Equipe selecionada, treinada e com histórico verificado. Todas as diaristas passam por avaliação constante das clientes.",
+      "Equipe 100% feminina, selecionada com referências, documentos verificados e treinamento padrão R&R. Só aprovamos quem tem nota alta com nossas clientes.",
     tone: "brand",
   },
   {
     icon: Zap,
     title: "Praticidade total",
     description:
-      "Agende em poucos minutos direto do celular, sem ligações nem burocracia. Tudo online, claro e sem compromisso.",
+      "Agende em 2 minutos direto pelo WhatsApp. Sem ligação, sem cadastro complicado. Você fala o que precisa e a gente resolve. Simples e rápido.",
     tone: "gold",
   },
   {
     icon: ShieldCheck,
     title: "Segurança e garantia",
     description:
-      "Profissionais identificadas, suporte presente durante o atendimento e reposição caso algo não saia como esperado.",
+      "Profissionais identificadas, uniformizadas e com suporte presente durante toda a faxina. Sua casa e sua tranquilidade em boas mãos.",
     tone: "navy",
   },
   {
     icon: CalendarCheck2,
     title: "Agendamento fácil",
     description:
-      "Escolha serviço, data e horário em um fluxo simples e transparente. Remarcar também é rápido e sem custo.",
+      "Diária avulsa, semanal ou quinzenal. Você escolhe o melhor dia e horário, e mantemos a mesma profissional sempre que possível. Sua rotina, do seu jeito.",
     tone: "deep",
   },
 ];
