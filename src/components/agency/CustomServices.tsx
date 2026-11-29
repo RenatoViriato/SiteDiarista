@@ -4,7 +4,9 @@ import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   createCustomQuoteWhatsAppUrl,
+  CUSTOM_SERVICE_PRICING,
   CUSTOM_SERVICES,
+  formatBRL,
 } from "@/lib/agency-data";
 
 /** Serviços personalizados que precisam de orçamento direto com a equipe. */
@@ -46,6 +48,41 @@ export function CustomServices() {
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
+            <div className="mt-4 overflow-hidden rounded-xl border border-brand-100">
+              <table className="w-full text-left text-sm">
+                <caption className="bg-brand-50 px-3 py-2 text-left text-sm font-bold text-brand-800">
+                  Preços — {title}
+                </caption>
+                <thead className="bg-brand-50/60 text-xs text-brand-700">
+                  <tr>
+                    <th scope="col" className="px-3 py-2 font-semibold">
+                      Duração
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-3 py-2 text-right font-semibold"
+                    >
+                      Valor
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-brand-100">
+                  {CUSTOM_SERVICE_PRICING.map(({ duration, price }) => (
+                    <tr key={duration}>
+                      <th
+                        scope="row"
+                        className="px-3 py-2 font-medium text-slate-700"
+                      >
+                        {duration}
+                      </th>
+                      <td className="px-3 py-2 text-right font-extrabold text-slate-900">
+                        {formatBRL(price)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <a
               href={createCustomQuoteWhatsAppUrl(title)}
               target="_blank"

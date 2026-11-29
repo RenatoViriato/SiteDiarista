@@ -186,6 +186,12 @@ export interface CustomServiceOption {
   description: string;
 }
 
+export const CUSTOM_SERVICE_PRICING = [
+  { duration: "8 horas", price: 250 },
+  { duration: "6 horas", price: 220 },
+  { duration: "4 horas", price: 180 },
+] as const;
+
 export const CUSTOM_SERVICES: CustomServiceOption[] = [
   {
     icon: SprayCan,
