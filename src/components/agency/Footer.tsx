@@ -2,6 +2,7 @@
 
 import {
   Clock,
+  Facebook,
   Instagram,
   Mail,
   MapPin,
@@ -120,6 +121,18 @@ export function Footer({ onGoSection, onRequestQuote }: FooterProps) {
               >
                 @rr.casaemordem
                 <span className="block text-xs">Siga a R&amp;R no Instagram</span>
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Facebook className="mt-0.5 size-4 shrink-0 text-brand-600" />
+              <a
+                href="https://www.facebook.com/profile.php?id=61596717591814&locale=pt_BR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-brand-700"
+              >
+                R&amp;R Casa em Ordem
+                <span className="block text-xs">Siga a R&amp;R no Facebook</span>
               </a>
             </li>
             <li className="flex items-start gap-2.5">
