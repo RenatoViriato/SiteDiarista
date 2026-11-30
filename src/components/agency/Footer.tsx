@@ -1,6 +1,13 @@
 "use client";
 
-import { Clock, Mail, MapPin, MessageCircle, Users } from "lucide-react";
+import {
+  Clock,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Users,
+} from "lucide-react";
 import { Brand } from "@/components/agency/Brand";
 import type { SectionId } from "@/components/agency/types";
 import {
@@ -101,6 +108,18 @@ export function Footer({ onGoSection, onRequestQuote }: FooterProps) {
               >
                 (21) 99564-9813 — WhatsApp
                 <span className="block text-xs">Faça parte da equipe</span>
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Instagram className="mt-0.5 size-4 shrink-0 text-brand-600" />
+              <a
+                href="https://www.instagram.com/rr.casaemordem"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-brand-700"
+              >
+                @rr.casaemordem
+                <span className="block text-xs">Siga a R&amp;R no Instagram</span>
               </a>
             </li>
             <li className="flex items-start gap-2.5">
