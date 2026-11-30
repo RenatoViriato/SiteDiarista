@@ -242,7 +242,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     title: "Amigo Feliz — filho ou neto de aluguel",
     description:
       "Companhia para conversar, fazer atividades e compartilhar bons momentos.",
-    image: "/amigo-feliz.png",
+    image: "/amigo-feliz.png?v=20261129",
     imageAlt:
       "Um jovem e uma mulher adulta sorrindo e abraçados ao ar livre.",
   },
