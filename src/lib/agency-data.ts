@@ -233,7 +233,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     title: "Cuidador de idosos",
     description:
       "Acompanhamento e apoio à rotina, alinhados com as necessidades da família.",
-    image: "/cuidador-idosos.png",
+    image: "/cuidador-idosos.png?v=20261203",
     imageAlt:
       "Cuidadora uniformizada acompanhando uma idosa em cadeira de rodas.",
   },
