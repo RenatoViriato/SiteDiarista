@@ -208,7 +208,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: Building2,
     title: "Diária comercial",
     description: "Limpeza para escritórios e espaços comerciais, sob medida.",
-    image: "/diaria-comercial.png",
+    image: "/diaria-comercial.png?v=20261203",
     imageAlt:
       "Profissional uniformizada limpando uma mesa em um escritório.",
   },
@@ -216,7 +216,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: Home,
     title: "Diária residencial",
     description: "Um cuidado especial para sua casa e para a sua rotina.",
-    image: "/diaria-residencial.png",
+    image: "/diaria-residencial.png?v=20261203",
     imageAlt:
       "Profissional de limpeza uniformizada com um cesto de produtos para cuidar da casa.",
   },
@@ -224,7 +224,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: HardHat,
     title: "Diária pós-obra",
     description: "A limpeza que seu espaço precisa depois da reforma.",
-    image: "/diaria-pos-obra.png",
+    image: "/diaria-pos-obra.png?v=20261203",
     imageAlt:
       "Profissionais uniformizadas limpando o piso de um imóvel após uma obra.",
   },
