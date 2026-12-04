@@ -200,7 +200,7 @@ export const CUSTOM_SERVICES: CustomServiceOption[] = [
     icon: SprayCan,
     title: "Total Service",
     description: "Levamos tudo o que é necessário para realizar a limpeza.",
-    image: "/total-service.png",
+    image: "/total-service.png?v=20261203",
     imageAlt:
       "Profissional uniformizada ao lado de um carrinho amarelo com materiais de limpeza da R&R.",
   },
